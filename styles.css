@@ -488,6 +488,66 @@ p {
   border-color: var(--terracotta);
 }
 
+.funnel-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 85;
+  width: min(980px, calc(100vw - 28px));
+  border-radius: 22px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+}
+
+.funnel-bar__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-inline: 8px;
+}
+
+.funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.funnel-step {
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  transition: all var(--duration) ease;
+}
+
+.funnel-step.is-active {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--terracotta) 55%, var(--line));
+  background: color-mix(in srgb, var(--terracotta) 16%, transparent);
+}
+
+.funnel-step.is-complete {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--terracotta) 40%, var(--line));
+}
+
+.funnel-bar__cta {
+  min-width: 210px;
+}
+
 .hero {
   padding: 28px 0 40px;
 }
@@ -1548,6 +1608,23 @@ p {
     display: none;
   }
 
+  .funnel-bar {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 10px;
+    width: min(760px, calc(100vw - 22px));
+    padding: 12px;
+  }
+
+  .funnel-bar__label {
+    display: none;
+  }
+
+  .funnel-bar__cta {
+    width: 100%;
+    min-width: 0;
+  }
+
   .hero-shelf {
     grid-template-columns: 1fr;
   }
@@ -1623,6 +1700,16 @@ p {
   .stay-grid,
   .principles-grid {
     grid-template-columns: 1fr;
+  }
+
+  .funnel-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .funnel-step {
+    min-height: 38px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
   }
 
   .experience-track {
