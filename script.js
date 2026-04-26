@@ -7,6 +7,36 @@ const siteData = {
     { label: 'Spirit', href: '#spirit' },
     { label: 'Reserve', href: '#reserve' }
   ],
+  funnel: [
+    {
+      id: 'discover',
+      label: 'Discover',
+      sections: ['top', 'house'],
+      ctaLabel: 'See suites',
+      ctaTarget: '#stay'
+    },
+    {
+      id: 'stay',
+      label: 'Choose stay',
+      sections: ['stay'],
+      ctaLabel: 'Shape your trip',
+      ctaTarget: '#journeys'
+    },
+    {
+      id: 'shape',
+      label: 'Personalize',
+      sections: ['experiences', 'journeys', 'arrival', 'spirit'],
+      ctaLabel: 'Check availability',
+      ctaTarget: '#reserve'
+    },
+    {
+      id: 'book',
+      label: 'Reserve',
+      sections: ['reserve'],
+      ctaLabel: 'Reserve now',
+      ctaTarget: '#reserve'
+    }
+  ],
   heroBenefits: [
     'Best available rate',
     'Breakfast by the horizon',
@@ -368,6 +398,8 @@ const dom = {
   ctaBackground: document.getElementById('ctaBackground'),
   siteHeader: document.getElementById('siteHeader'),
   sectionRail: document.getElementById('sectionRail'),
+  funnelSteps: document.getElementById('funnelSteps'),
+  funnelCta: document.getElementById('funnelCta'),
   quickBookingForm: document.getElementById('quickBookingForm'),
   quickArrival: document.getElementById('quickArrival'),
   quickDeparture: document.getElementById('quickDeparture'),
@@ -393,6 +425,7 @@ const dom = {
 let activeStay = siteData.stays[0].id;
 let activeJourney = siteData.journeys[1].id;
 let activeMode = localStorage.getItem('paloalto-mode') || 'night';
+let activeFunnel = siteData.funnel[0].id;
 
 function renderNav() {
   const navMarkup = siteData.nav
@@ -688,6 +721,76 @@ function buildSectionRail() {
   sections.forEach((section) => observer.observe(section));
 }
 
+function buildFunnel() {
+  dom.funnelSteps.innerHTML = siteData.funnel
+    .map((step) => `<button type="button" class="funnel-step" data-funnel-step="${step.id}">${step.label}</button>`)
+    .join('');
+
+  dom.funnelSteps.querySelectorAll('[data-funnel-step]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const step = siteData.funnel.find((item) => item.id === button.dataset.funnelStep);
+      if (!step) return;
+      const firstSection = step.sections[0];
+      document.getElementById(firstSection)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const sectionStepMap = new Map();
+  siteData.funnel.forEach((step) => {
+    step.sections.forEach((sectionId) => sectionStepMap.set(sectionId, step.id));
+  });
+
+  const sections = Array.from(document.querySelectorAll('.section-anchor'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+
+      const nextFunnel = sectionStepMap.get(visible.target.id);
+      if (!nextFunnel || nextFunnel === activeFunnel) return;
+      activeFunnel = nextFunnel;
+      updateFunnelState();
+    },
+    { threshold: [0.35, 0.55, 0.75] }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+  updateFunnelState();
+
+  dom.funnelCta.addEventListener('click', (event) => {
+    const stepIndex = siteData.funnel.findIndex((step) => step.id === activeFunnel);
+    const step = siteData.funnel[stepIndex];
+    if (!step) return;
+
+    if (step.id === 'book') {
+      event.preventDefault();
+      openModal('You are one step away. Confirm dates and guest details to complete your Hilton Ibiza reservation.');
+      return;
+    }
+
+    const target = document.querySelector(step.ctaTarget);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function updateFunnelState() {
+  const currentIndex = siteData.funnel.findIndex((step) => step.id === activeFunnel);
+  const step = siteData.funnel[currentIndex];
+  if (!step) return;
+
+  dom.funnelSteps.querySelectorAll('[data-funnel-step]').forEach((button, index) => {
+    button.classList.toggle('is-active', index === currentIndex);
+    button.classList.toggle('is-complete', index < currentIndex);
+  });
+
+  dom.funnelCta.textContent = step.ctaLabel;
+  dom.funnelCta.setAttribute('href', step.ctaTarget);
+}
+
 function observeReveals() {
   const revealItems = document.querySelectorAll('[data-reveal]');
   const revealObserver = new IntersectionObserver(
@@ -887,6 +990,7 @@ function init() {
   bindModeSwitches();
   bindReserveButtons();
   buildSectionRail();
+  buildFunnel();
   observeReveals();
   initHeader();
   setDefaultDates();
