@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Palo Alto — Cinematic Desert Hospitality</title>
+    <meta
+      name="description"
+      content="Luxury hospitality prototype for Palo Alto: cinematic desert storytelling, immersive booking flow, and conversion-first editorial design."
+    />
+    <meta name="theme-color" content="#0d0f12" />
+    <link rel="icon" href="assets/logo-mark.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="night">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-noise" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand-link" href="#top" aria-label="Palo Alto home">
+          <img class="brand-logo brand-logo--desktop" src="assets/logo-lockup.png" alt="Palo Alto Hospitality" />
+          <img class="brand-logo brand-logo--mobile" src="assets/logo-mark.png" alt="Palo Alto" />
+        </a>
+
+        <nav class="desktop-nav" id="desktopNav" aria-label="Primary navigation"></nav>
+
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Visual mode">
+            <button class="mode-switch__button is-active" type="button" data-mode-target="night" aria-pressed="true">
+              After dark
+            </button>
+            <button class="mode-switch__button" type="button" data-mode-target="sunrise" aria-pressed="false">
+              Sunrise
+            </button>
+          </div>
+
+          <button class="button button--ghost js-open-reserve" type="button">Reserve</button>
+
+          <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="section-rail" id="sectionRail" aria-label="Section progress"></nav>
+
+    <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer__inner">
+        <div class="mobile-drawer__top">
+          <img class="brand-logo brand-logo--drawer" src="assets/logo-mark.png" alt="Palo Alto" />
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">×</button>
+        </div>
+
+        <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"></nav>
+
+        <div class="mobile-drawer__footer">
+          <p class="eyebrow">Built into the horizon.</p>
+          <p class="mobile-drawer__copy">
+            A cinematic, high-conversion hospitality prototype shaped around architecture, stillness, and direct booking.
+          </p>
+          <button class="button button--solid js-open-reserve" type="button">Check availability</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="hero section-anchor" id="top" data-section-label="Arrival">
+        <div class="container">
+          <div class="hero-poster arch-surface" data-reveal>
+            <img
+              id="heroPoster"
+              src="assets/hero-night.webp"
+              alt="Palo Alto brand poster showing architecture carved into desert rock at dusk"
+            />
+            <div class="hero-poster__shade" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-shelf" data-reveal>
+            <div class="hero-shelf__copy">
+              <p class="eyebrow">Reserve direct</p>
+              <h1 class="hero-title">
+                Cinematic desert hospitality for travelers who choose architecture as much as destination.
+              </h1>
+              <p class="hero-copy">
+                Breakfast by the horizon, firelit evenings, tailored arrival planning, and suites composed around
+                stillness, sky, and stone.
+              </p>
+
+              <div class="hero-actions">
+                <button class="button button--solid js-open-reserve" type="button">Check availability</button>
+                <a class="button button--ghost" href="#stay">Explore stays</a>
+              </div>
+
+              <div class="hero-benefits" id="heroBenefits"></div>
+            </div>
+
+            <div class="hero-shelf__form surface-card">
+              <div class="hero-form__head">
+                <p class="eyebrow">Start your stay</p>
+                <h2>Quietly clear from first click.</h2>
+              </div>
+
+              <form class="quick-booking-form" id="quickBookingForm">
+                <label class="field">
+                  <span>Arrival</span>
+                  <input type="date" id="quickArrival" name="arrival" />
+                </label>
+
+                <label class="field">
+                  <span>Departure</span>
+                  <input type="date" id="quickDeparture" name="departure" />
+                </label>
+
+                <label class="field">
+                  <span>Guests</span>
+                  <select id="quickGuests" name="guests">
+                    <option>2 guests</option>
+                    <option>3 guests</option>
+                    <option>4 guests</option>
+                    <option>6 guests</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Stay style</span>
+                  <select id="quickStayStyle" name="stayStyle">
+                    <option>Signature suite</option>
+                    <option>Guest room</option>
+                    <option>Private buyout</option>
+                    <option>Dining & experience</option>
+                  </select>
+                </label>
+
+                <button class="button button--solid button--full" type="submit">Continue to reservation</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro section section-anchor" id="house" data-section-label="House">
+        <div class="container intro-grid">
+          <div class="section-copy" data-reveal>
+            <p class="eyebrow">A place of contrast</p>
+            <h2>Architecture and nature. Warmth and stillness. Stay where the land opens up.</h2>
+            <p>
+              Palo Alto pairs sculptural architecture with a softer mode of welcome: mornings washed in sky light,
+              rooms that frame distance instead of noise, and evenings that settle into fire, shadow, and conversation.
+            </p>
+            <p>
+              The atmosphere should feel precise, sensual, and legible at a glance—designed for guests who arrive for
+              feeling, not just logistics.
+            </p>
+
+            <ul class="essence-list" id="essenceList"></ul>
+          </div>
+
+          <div class="intro-stack">
+            <figure class="image-frame image-frame--poster" data-reveal>
+              <img
+                id="introBoard"
+                src="assets/hero-day.webp"
+                alt="Palo Alto sunrise poster with logo and desert architecture"
+              />
+            </figure>
+
+            <div class="proof-grid" id="proofGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee-band" aria-label="Brand phrases">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </section>
+
+      <section class="stay section section-anchor" id="stay" data-section-label="Stay">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow">Choose your scale of stay</p>
+              <h2>Signature suites, quieter rooms, or a full-house arrival.</h2>
+            </div>
+            <p class="section-head__copy">
+              High-intent guests should be able to understand the shape of the stay in seconds: what feels rare, what
+              feels calm, and what feels easiest to reserve.
+            </p>
+          </div>
+
+          <div class="tab-list" id="stayTabs" role="tablist" aria-label="Stay categories"></div>
+          <div class="stay-panel" id="stayPanel"></div>
+        </div>
+      </section>
+
+      <section class="experiences section section-anchor" id="experiences" data-section-label="Experiences">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow">After hours, blue hour, first light</p>
+              <h2>Experiences that feel editorial, not over-programmed.</h2>
+            </div>
+
+            <div class="section-head__actions">
+              <p class="section-head__copy">
+                Dining, bathing, firelight, architecture walks, and slower rituals that make the destination feel held.
+              </p>
+              <div class="carousel-buttons">
+                <button class="carousel-button" id="experiencePrev" type="button" aria-label="Previous experiences">←</button>
+                <button class="carousel-button" id="experienceNext" type="button" aria-label="Next experiences">→</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-track" id="experienceTrack" aria-label="Experiences carousel"></div>
+        </div>
+      </section>
+
+      <section class="principles section section-anchor" id="principles" data-section-label="Principles">
+        <div class="container">
+          <div class="section-head section-head--tight" data-reveal>
+            <div>
+              <p class="eyebrow">House codes</p>
+              <h2>The world feels stronger when the design principles stay visible.</h2>
+            </div>
+            <p class="section-head__copy">
+              These principles keep the interface aligned with the physical experience: spacious, restrained, and quietly
+              memorable.
+            </p>
+          </div>
+
+          <div class="principles-grid" id="principlesGrid"></div>
+        </div>
+      </section>
+
+      <section class="planner section section-anchor" id="journeys" data-section-label="Journeys">
+        <div class="container planner-grid">
+          <div class="planner-copy" data-reveal>
+            <p class="eyebrow">Journey planner</p>
+            <h2>Shape the stay before the guest ever lands on the booking engine.</h2>
+            <p>
+              A simple itinerary layer increases intent. It helps guests imagine pace, nights, and inclusions before
+              they ever compare rates.
+            </p>
+
+            <div class="journey-buttons" id="journeyButtons" role="tablist" aria-label="Journey lengths"></div>
+          </div>
+
+          <div class="journey-panel surface-card" id="journeyPanel"></div>
+        </div>
+      </section>
+
+      <section class="digital section section-anchor" id="arrival" data-section-label="Reservation">
+        <div class="container digital-grid">
+          <div class="digital-copy" data-reveal>
+            <p class="eyebrow">Your journey begins here</p>
+            <h2>Atmosphere matters. So does the last mile to reservation.</h2>
+            <p>
+              The visual language should stay intact through booking: date-first, low-friction, mobile-confident, and
+              unmistakably Palo Alto from landing page to confirmation.
+            </p>
+
+            <ul class="check-list">
+              <li>One clear primary action from every section.</li>
+              <li>Direct-booking benefits visible without shouting.</li>
+              <li>Mobile flow that feels composed, not compressed.</li>
+              <li>Space for concierge, itinerary, and buyout enquiries.</li>
+            </ul>
+
+            <div class="digital-actions">
+              <button class="button button--solid js-open-reserve" type="button">Reserve direct</button>
+              <a class="button button--ghost" href="#spirit">Explore the spirit</a>
+            </div>
+          </div>
+
+          <div class="digital-stage" data-reveal>
+            <figure class="screen screen--desktop arch-surface">
+              <img src="assets/digital-site.webp" alt="Desktop booking concept for Palo Alto" />
+            </figure>
+
+            <figure class="screen screen--menu surface-card">
+              <img src="assets/digital-menu.webp" alt="Printed menu and collateral concept for Palo Alto" />
+            </figure>
+
+            <figure class="screen screen--mobile surface-card">
+              <img src="assets/digital-mobile.webp" alt="Mobile reservation concept for Palo Alto" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="spirit section section-anchor" id="spirit" data-section-label="Spirit">
+        <div class="container spirit-grid">
+          <div class="spirit-board surface-card" data-reveal>
+            <img
+              id="brandBoard"
+              src="assets/brand-dark.webp"
+              alt="Palo Alto dark brand world board with typography, palette, and hospitality applications"
+            />
+          </div>
+
+          <div class="spirit-copy" data-reveal>
+            <p class="eyebrow">Spirit of the place</p>
+            <h2>A world that feels instantly legible: bone, sandstone, terracotta, sky, and charcoal.</h2>
+            <p>
+              The mark, palette, materials, and tone all support the same promise: rooted in place, designed to welcome.
+              The site should feel like the property already has a memory.
+            </p>
+
+            <div class="lockup-row">
+              <img class="lockup-row__mark" src="assets/logo-seal.png" alt="Palo Alto seal" />
+              <img class="lockup-row__wordmark" src="assets/logo-monogram-lockup.png" alt="Palo Alto monogram lockup" />
+            </div>
+
+            <div class="palette-grid" id="paletteGrid"></div>
+
+            <div class="tone-block">
+              <p class="eyebrow">Tone of voice</p>
+              <ul class="tone-list" id="toneList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta section section-anchor" id="reserve" data-section-label="Reserve">
+        <div class="container">
+          <div class="cta-shell arch-surface" data-reveal>
+            <img
+              class="cta-shell__bg"
+              id="ctaBackground"
+              src="assets/hero-night.webp"
+              alt="Palo Alto night poster used as final call to action background"
+            />
+            <div class="cta-shell__shade"></div>
+
+            <div class="cta-shell__content">
+              <p class="eyebrow">Built into the horizon</p>
+              <h2>Make the stay feel inevitable.</h2>
+              <p>
+                Reserve direct for the clearest route from inspiration to arrival—then layer in a slower, more personal
+                journey once the dates are held.
+              </p>
+
+              <div class="cta-actions">
+                <button class="button button--solid js-open-reserve" type="button">Reserve a stay</button>
+                <a class="button button--ghost light" href="#journeys">Plan a longer stay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/logo-lockup.png" alt="Palo Alto Hospitality" />
+          <p>
+            Cinematic desert hospitality in Australia. Warm, not overwhelming. Confident, not loud. Minimal, not empty.
+          </p>
+        </div>
+
+        <div class="footer-columns" id="footerColumns"></div>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <button class="button button--solid button--full js-open-reserve" type="button">Check availability</button>
+    </div>
+
+    <div class="modal" id="reserveModal" hidden>
+      <div class="modal__backdrop" id="modalBackdrop"></div>
+
+      <div class="modal__dialog surface-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalClose" type="button" aria-label="Close reservation form">×</button>
+
+        <div class="modal__intro">
+          <p class="eyebrow">Reservation request</p>
+          <h2 id="modalTitle">Hold the stay.</h2>
+          <p id="modalSummary">
+            Share your preferred dates and a few details. In a live build, this would hand off to your reservation
+            engine or CRM.
+          </p>
+        </div>
+
+        <form class="modal-form" id="reserveForm">
+          <div class="modal-form__grid">
+            <label class="field">
+              <span>Arrival</span>
+              <input type="date" id="modalArrival" name="arrival" />
+            </label>
+
+            <label class="field">
+              <span>Departure</span>
+              <input type="date" id="modalDeparture" name="departure" />
+            </label>
+
+            <label class="field">
+              <span>Guests</span>
+              <select id="modalGuests" name="guests">
+                <option>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+                <option>6 guests</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Stay style</span>
+              <select id="modalStayStyle" name="stayStyle">
+                <option>Signature suite</option>
+                <option>Guest room</option>
+                <option>Private buyout</option>
+                <option>Dining & experience</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" />
+            </label>
+
+            <label class="field field--wide">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" />
+            </label>
+
+            <label class="field field--wide">
+              <span>Notes</span>
+              <textarea name="notes" rows="4" placeholder="Arrival time, occasion, or buyout enquiry"></textarea>
+            </label>
+          </div>
+
+          <button class="button button--solid button--full" type="submit">Send request</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
